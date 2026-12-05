@@ -51,7 +51,7 @@
     "workerd@1.20260916.1": true
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/sitemap": "^3.7.7",
     "astro": "7.3.4",
     "gray-matter": "^4.0.3"
   },
