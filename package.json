@@ -52,13 +52,18 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
-    "astro": "7.3.4",
+    "astro": "7.5.3",
     "gray-matter": "^4.0.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
     "@types/node": "^24.0.7",
     "typescript": "^5.9.3",
-    "wrangler": "4.133.0"
+    "wrangler": "4.177.0"
+  },
+  "overrides": {
+    "css-select": "7.0.0",
+    "css-what": "8.1.0",
+    "domutils": "4.1.2"
   }
 }
