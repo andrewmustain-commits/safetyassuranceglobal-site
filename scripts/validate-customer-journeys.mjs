@@ -58,6 +58,25 @@ for (const href of ['/start', '/proof']) requireLink('/engagement-examples', hre
 for (const href of ['/start', '/partners', '/request-proposal', '/capabilities']) requireLink('/leadership', href);
 for (const href of ['/proof']) requireLink('/partners', href);
 requireLinkPrefix('/partners', '/request-proposal?');
+requireLink('/partners', '/services/contractor-assurance');
+requireLink('/partners', '/request-proposal?serviceNeeded=Contractor%20Assurance');
+
+// Verify the rendered buyer links against the actual intake choices, so a
+// service selection cannot silently disappear or become an unsupported value.
+const serviceSelect = pages['/request-proposal'].match(/<select\b[^>]*name="serviceNeeded"[^>]*>([\s\S]*?)<\/select>/i)?.[1] ?? '';
+const serviceChoices = new Set([...serviceSelect.matchAll(/<option\b[^>]*value="([^"]*)"/gi)].map((match) => match[1]).filter(Boolean));
+for (const entry of fs.readdirSync(path.join(dist, 'services'), { withFileTypes: true })) {
+  if (!entry.isDirectory()) continue;
+  const route = `/services/${entry.name}`;
+  const html = readRoute(route);
+  const links = [...html.matchAll(/href="(\/request-proposal\?serviceNeeded=[^"]+)"/g)].map((match) => match[1].replace(/&amp;/g, '&'));
+  if (links.length < 2) failures.push(`${route}: hero and closing proposal actions must preserve the selected service`);
+  for (const href of links) {
+    const selected = new URL(href, 'https://safetyassuranceglobal.com').searchParams.get('serviceNeeded');
+    if (!serviceChoices.has(selected)) failures.push(`${route}: proposal action carries an unsupported service choice: ${selected}`);
+  }
+  requireLink(route, '/proof');
+}
 
 const start = pages['/start'];
 for (const marker of ['data-scope-builder', 'Build Preliminary Scope', 'Continue to Proposal Request', 'data-scope-download', 'Download Scope Brief']) {

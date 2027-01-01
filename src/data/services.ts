@@ -100,7 +100,7 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: 'contractor-assurance',
     title: 'Contractor Assurance',
-    summary: 'Assurance support for contractor control, performance evidence, and risk-based oversight.',
+    summary: 'Contractor assurance and readiness reviews for owners and primes. Review controls, performance evidence and corrective actions before the next work stage.',
     customerProblem: 'Owners and primes need objective visibility into contractor controls and delivery consistency.',
     audience: ['Prime contractors', 'Owner representatives', 'Program governance teams', 'Procurement stakeholders'],
     scopeOfWork: ['Contractor-control review', 'Performance-evidence verification', 'Oversight model assessment', 'Corrective-action tracking'],
