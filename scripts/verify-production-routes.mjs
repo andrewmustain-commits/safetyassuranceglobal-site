@@ -85,7 +85,7 @@ const expectBodyEqualsFile = async (pathname, canonicalPath) => {
   }
 };
 
-await retry('homepage', () => expectStatus('/', 200, 'Maritime Assurance &amp; Operational Readiness'));
+await retry('homepage', () => expectStatus('/', 200, 'Maritime &amp; Safety Assurance'));
 await retry('contact route', () => expectStatus('/contact', 200, 'info@safetyassuranceglobal.com'));
 await retry('proposal route', () => expectStatus('/request-proposal', 200, 'Request a Proposal'));
 await retry('capabilities route', () => expectStatus('/capabilities', 200, 'RCUUJLWEBGD4'));
@@ -112,13 +112,13 @@ await retry('homepage references fingerprinted measurement runtime', () =>
   expectStatus('/', 200, '/scripts/site-measurement.11122ffd15b8.js')
 );
 await retry('contact page references fingerprinted intake runtime', () =>
-  expectStatus('/contact', 200, '/scripts/intake-form.9c71f918392c.js')
+  expectStatus('/contact', 200, '/scripts/intake-form.be6a9e8156e0.js')
 );
 await retry('proposal page references fingerprinted intake and prefill runtimes', async () => {
   const response = await request('/request-proposal');
   if (!response.ok) throw new Error(`expected successful response, received ${response.status}`);
   const body = await response.text();
-  for (const marker of ['/scripts/intake-form.9c71f918392c.js', '/scripts/proposal-prefill.764102aac31a.js']) {
+  for (const marker of ['/scripts/intake-form.be6a9e8156e0.js', '/scripts/proposal-prefill.5b7d07753057.js']) {
     if (!body.includes(marker)) throw new Error(`proposal HTML missing fingerprinted asset: ${marker}`);
   }
 });
@@ -129,10 +129,10 @@ await retry('readiness page references fingerprinted runtime', () =>
   expectStatus('/readiness-check', 200, '/scripts/readiness-check.7c1209a7c75e.js')
 );
 await retry('fingerprinted intake runtime exactly matches canonical script', () =>
-  expectBodyEqualsFile('/scripts/intake-form.9c71f918392c.js', 'public/scripts/intake-form.js')
+  expectBodyEqualsFile('/scripts/intake-form.be6a9e8156e0.js', 'public/scripts/intake-form.js')
 );
 await retry('fingerprinted proposal prefill runtime exactly matches canonical script', () =>
-  expectBodyEqualsFile('/scripts/proposal-prefill.764102aac31a.js', 'public/scripts/proposal-prefill.js')
+  expectBodyEqualsFile('/scripts/proposal-prefill.5b7d07753057.js', 'public/scripts/proposal-prefill.js')
 );
 await retry('fingerprinted scope runtime exactly matches canonical script', () =>
   expectBodyEqualsFile('/scripts/scope-builder.f007161d5676.js', 'public/scripts/scope-builder.js')

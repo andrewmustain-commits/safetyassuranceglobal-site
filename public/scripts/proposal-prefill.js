@@ -13,18 +13,19 @@
     if (allowed) field.value = value;
   };
 
-  const setText = (name, param, maxLength) => {
+  const setText = (name, param) => {
     const value = params.get(param);
     const field = form.elements.namedItem(name);
     if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) || !value) return;
-    field.value = value.slice(0, maxLength);
+    // Preserve the full brief; the shared intake validator explains any limit.
+    field.value = value;
   };
 
   setSelect('projectType', 'projectType');
   setSelect('serviceNeeded', 'serviceNeeded');
   setSelect('anticipatedSchedule', 'anticipatedSchedule');
-  setText('briefScope', 'briefScope', 3000);
-  setText('procurementContext', 'procurementContext', 3000);
+  setText('briefScope', 'briefScope');
+  setText('procurementContext', 'procurementContext');
 
   const hasPrefill = ['projectType', 'serviceNeeded', 'anticipatedSchedule', 'briefScope', 'procurementContext']
     .some((key) => params.has(key));
