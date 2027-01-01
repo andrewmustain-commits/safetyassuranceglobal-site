@@ -115,7 +115,7 @@ if (!proposal.includes('data-prefill-status')) failures.push('/request-proposal:
 for (const [html, asset] of [
   [pages['/start'], '/scripts/scope-builder.f007161d5676.js'],
   [pages['/readiness-check'], '/scripts/readiness-check.7c1209a7c75e.js'],
-  [pages['/request-proposal'], '/scripts/intake-form.be6a9e8156e0.js']
+  [pages['/request-proposal'], '/scripts/intake-form.f757da4ebc21.js']
 ]) {
   if (!html.includes(asset)) failures.push(`fingerprinted release asset reference missing: ${asset}`);
 }
