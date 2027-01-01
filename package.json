@@ -26,6 +26,7 @@
     "validate:sitemap": "node scripts/validate-sitemap.mjs",
     "validate:brand-assets": "node scripts/validate-brand-assets.mjs",
     "validate:turnstile": "node scripts/validate-turnstile-integration.mjs",
+    "validate:intake-readiness": "node scripts/validate-intake-readiness.mjs",
     "validate:inquiry-delivery": "wrangler deploy --dry-run --config workers/inquiry-delivery/wrangler.jsonc",
     "validate:public-ux": "node scripts/validate-public-ux.mjs",
     "validate:public-claims": "node scripts/validate-public-claims-governance.mjs",
@@ -64,6 +65,12 @@
   "overrides": {
     "css-select": "7.0.0",
     "css-what": "8.1.0",
-    "domutils": "4.1.2"
+    "domutils": "4.1.2",
+    "gray-matter": {
+      "js-yaml": "3.15.3"
+    },
+    "miniflare": {
+      "ws": "8.23.4"
+    }
   }
 }

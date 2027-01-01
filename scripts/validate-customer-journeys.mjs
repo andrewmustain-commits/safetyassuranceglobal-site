@@ -110,12 +110,12 @@ for (const sourcePath of [
 }
 
 const proposal = pages['/request-proposal'];
-if (!proposal.includes('/scripts/proposal-prefill.764102aac31a.js')) failures.push('/request-proposal: fingerprinted scope carry-forward script missing');
+if (!proposal.includes('/scripts/proposal-prefill.5b7d07753057.js')) failures.push('/request-proposal: fingerprinted scope carry-forward script missing');
 if (!proposal.includes('data-prefill-status')) failures.push('/request-proposal: persistent scope carry-forward notice missing');
 for (const [html, asset] of [
   [pages['/start'], '/scripts/scope-builder.f007161d5676.js'],
   [pages['/readiness-check'], '/scripts/readiness-check.7c1209a7c75e.js'],
-  [pages['/request-proposal'], '/scripts/intake-form.9c71f918392c.js']
+  [pages['/request-proposal'], '/scripts/intake-form.be6a9e8156e0.js']
 ]) {
   if (!html.includes(asset)) failures.push(`fingerprinted release asset reference missing: ${asset}`);
 }

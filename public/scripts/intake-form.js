@@ -11,6 +11,7 @@
   const TURNSTILE_ACTION = 'inquiry_submit';
   const PRIMARY_FALLBACK_EMAIL = 'info@safetyassuranceglobal.com';
   const SECONDARY_FALLBACK_EMAIL = 'contact@safetyassuranceglobal.com';
+  const INITIALIZATION_TIMEOUT_MS = 10000;
   let turnstileScriptPromise;
 
   const emitMeasurement = (name) => document.dispatchEvent(new CustomEvent('sag:intake-event', { detail: { name } }));
@@ -41,17 +42,22 @@
 
     turnstileScriptPromise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
+      const timeout = window.setTimeout(() => reject(new Error('Spam verification took too long to load.')), INITIALIZATION_TIMEOUT_MS);
       script.src = TURNSTILE_SCRIPT;
       script.async = true;
       script.defer = true;
       script.onload = () => {
+        window.clearTimeout(timeout);
         if (window.turnstile) {
           resolve(window.turnstile);
           return;
         }
         reject(new Error('Turnstile did not initialize.'));
       };
-      script.onerror = () => reject(new Error('Turnstile script could not be loaded.'));
+      script.onerror = () => {
+        window.clearTimeout(timeout);
+        reject(new Error('Turnstile script could not be loaded.'));
+      };
       document.head.appendChild(script);
     });
 
@@ -59,22 +65,29 @@
   };
 
   const getRuntimeConfig = async () => {
-    const response = await fetch('/api/inquiry', {
-      method: 'GET',
-      headers: { Accept: 'application/json' },
-      credentials: 'same-origin',
-      cache: 'no-store'
-    });
-    const result = await response.json().catch(() => null);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), INITIALIZATION_TIMEOUT_MS);
+    try {
+      const response = await fetch('/api/inquiry', {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        credentials: 'same-origin',
+        cache: 'no-store',
+        signal: controller.signal
+      });
+      const result = await response.json().catch(() => null);
 
-    if (!response.ok || !result || result.ok !== true) {
-      const message = result && typeof result.message === 'string'
-        ? result.message
-        : 'Inquiry service configuration could not be verified.';
-      throw new Error(message);
+      if (!response.ok || !result || result.ok !== true) {
+        const message = result && typeof result.message === 'string'
+          ? result.message
+          : 'Inquiry service configuration could not be verified.';
+        throw new Error(message);
+      }
+
+      return result;
+    } finally {
+      window.clearTimeout(timeout);
     }
-
-    return result;
   };
 
   const toPayload = (form) => {
@@ -221,6 +234,7 @@
     const turnstileConfig = config && config.turnstile;
     if (!turnstileConfig || turnstileConfig.enabled !== true || typeof turnstileConfig.siteKey !== 'string') {
       form.dataset.turnstileEnabled = 'false';
+      setStatus(status, 'Ready for your request.', '');
       return;
     }
 
@@ -232,6 +246,7 @@
 
     container.hidden = false;
     const turnstile = await loadTurnstile();
+    setStatus(status, 'Complete spam verification before submitting. You can enter your request while it checks.', '');
     turnstile.render(container, {
       sitekey: turnstileConfig.siteKey,
       action: TURNSTILE_ACTION,
@@ -239,10 +254,11 @@
       appearance: 'interaction-only',
       callback: (token) => {
         form.dataset.turnstileToken = token;
-        setStatus(status, '', '');
+        setStatus(status, 'Spam verification complete. You can submit your request.', '');
       },
       'expired-callback': () => {
         form.dataset.turnstileToken = '';
+        setStatus(status, 'Spam verification expired. Complete it again before submitting.', '');
       },
       'error-callback': () => {
         form.dataset.turnstileToken = '';

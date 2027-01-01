@@ -43,6 +43,9 @@ jobs:
       - name: Validate Turnstile integration
         run: npm run validate:turnstile
 
+      - name: Validate inquiry initialization and lossless prefill
+        run: npm run validate:intake-readiness
+
       - name: Validate measurement privacy
         run: npm run validate:measurement-privacy
 
