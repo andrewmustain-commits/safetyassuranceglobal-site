@@ -122,8 +122,8 @@ requireText(training, 'Current Buyer Path', 'F15: training page lacks plain curr
 // Final re-audit R01 — changed public scripts are content-addressed in rendered HTML.
 // Stable source filenames remain repository authoring inputs only; public HTML must point at fingerprinted copies.
 const releaseScripts = [
-  [contact, '/scripts/intake-form.be6a9e8156e0.js', 'public/scripts/intake-form.js', 'public/scripts/intake-form.be6a9e8156e0.js', 'contact intake'],
-  [proposal, '/scripts/intake-form.be6a9e8156e0.js', 'public/scripts/intake-form.js', 'public/scripts/intake-form.be6a9e8156e0.js', 'proposal intake'],
+  [contact, '/scripts/intake-form.f757da4ebc21.js', 'public/scripts/intake-form.js', 'public/scripts/intake-form.f757da4ebc21.js', 'contact intake'],
+  [proposal, '/scripts/intake-form.f757da4ebc21.js', 'public/scripts/intake-form.js', 'public/scripts/intake-form.f757da4ebc21.js', 'proposal intake'],
   [proposal, '/scripts/proposal-prefill.5b7d07753057.js', 'public/scripts/proposal-prefill.js', 'public/scripts/proposal-prefill.5b7d07753057.js', 'proposal prefill'],
   [startPage, '/scripts/scope-builder.f007161d5676.js', 'public/scripts/scope-builder.js', 'public/scripts/scope-builder.f007161d5676.js', 'scope builder'],
   [readinessPage, '/scripts/readiness-check.7c1209a7c75e.js', 'public/scripts/readiness-check.js', 'public/scripts/readiness-check.7c1209a7c75e.js', 'readiness snapshot'],

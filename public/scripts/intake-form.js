@@ -398,6 +398,11 @@
         }
 
         form.reset();
+        form.querySelectorAll('[data-max-length]').forEach((field) => {
+          if (field instanceof HTMLTextAreaElement || field instanceof HTMLInputElement) {
+            updateCharacterCount(field);
+          }
+        });
         form.dataset.turnstileToken = '';
         emitMeasurement(form.getAttribute('data-form-type') === 'proposal' ? 'proposal_success' : 'inquiry_success');
         setStatus(status, 'Submission received. Our team will follow up using your provided contact details.', 'success');

@@ -18,16 +18,32 @@ Command Center; this is a change queue, not a new CRM.
 
 ## Single improvement queue
 
+January 1 execution update: PR #183 is merged and deployed with passing build,
+CodeQL and hosted smoke checks. Cloudflare Email Sending is enabled for the
+verified destination, with five separate bounce/authentication records added;
+Google MX/SPF/DKIM and the single existing strict DMARC policy are preserved.
+The two explicitly approved, clearly labeled Contact/Proposal tests show
+Delivered and Not billed in Cloudflare. Exclude them from lead and sales counts.
+Andrew independently confirmed both labeled messages reached the approved inbox.
+This satisfies issue #58's positive-path receipt condition. Received authentication
+headers remain uninspected; do not infer their individual SPF/DKIM results.
+Message-body previews are disabled; no new funnel collector was introduced.
+
+The live tests also found stale character counts after a successful form reset.
+The follow-up candidate refreshes all limited-field counts after acceptance and
+adds isolated success-path coverage for both forms. Its release state must be
+established by exact-head CI, deployment and hosted verification separately.
+
 | ID | Priority | Work | Evidence and next action |
 | --- | --- | --- | --- |
 | SAG-WEB-001 | P1 | Sitemap discovery | Existing index submitted January 1 at 16:12:06 UTC. GSC readback reports downloaded at 16:12:10 UTC, pending=false, zero errors/warnings. Continue checking useful exact URLs without repeated submissions. |
-| SAG-WEB-002 | P1 | Public robots discrepancy | `public/robots.txt` already declares the sitemap. The January 1 custom-domain response contained Cloudflare-managed content without that directive. Investigate deployed/origin/edge state with authorized account access; do not remove AI crawler restrictions or weaken controls. |
-| SAG-WEB-003 | P0 | Inquiry delivery | Continue existing issue #58 / WEB-DEF-007. The September paid-plan diagnosis is historical. Cloudflare's November 24, 2026 documentation now permits free sending to verified destination addresses. Account configuration, destination verification and actual receipt remain unverified. No paid upgrade or alternate vendor is authorized. |
-| SAG-WEB-004 | P1 | Initialization and verification messages | Candidate change bounds runtime-config and Turnstile script initialization, and distinguishes waiting, ready, expired and error states. Local regression checks use isolated transports only. Live acceptance and exact-head release gates remain separate. |
-| SAG-WEB-005 | P1 | Preserve carried-forward requirements | Candidate removes prefill truncation. The shared form validator keeps the 3,000-character contract and asks the visitor to shorten oversized text without losing the original. |
-| SAG-WEB-006 | P2 | Metadata | Candidate differentiates homepage/maritime titles, clarifies government/capabilities titles and shortens 13 descriptions. No new service, credential or performance claims are introduced. |
+| SAG-WEB-002 | P1 | Public robots discrepancy | Source contains the sitemap directive and PR #183 hosted smoke passed its sitemap marker. The workspace client received managed-only robots and 403 on other routes. Preserve this client distinction; compare useful GSC evidence without weakening crawler or security controls. |
+| SAG-WEB-003 | P0 resolved | Inquiry delivery | Account sender enabled, destination verified and five bounce/authentication records added while retaining Google mail and strict DMARC. Both approved Contact/Proposal tests show Delivered/Not billed; Andrew confirms both reached the inbox. Issue #58 acceptance is complete. |
+| SAG-WEB-004 | P1 deployed | Initialization and verification messages | PR #183 bounds initialization and distinguishes waiting, ready, expired and error states. Both approved production tests completed verification and were accepted. Follow-up counter reset is covered by isolated shipped-runtime checks. |
+| SAG-WEB-005 | P1 deployed | Preserve carried-forward requirements | PR #183 removes prefill truncation. The shared 3,000-character validator preserves oversized text for user correction. |
+| SAG-WEB-006 | P2 deployed | Metadata | PR #183 differentiates homepage/maritime titles, clarifies government/capabilities titles and shortens 13 descriptions, with no new service, credential or performance claims. |
 | SAG-WEB-007 | P1 | Qualified inquiry measurement | Reconcile verified receipts to business, owner, source, fit, next action and commercial outcome in the existing pipeline. Persistent external event collection requires its own concrete purpose, destination, retention and privacy disposition. |
-| SAG-WEB-008 | P1 | Dependency security gate | January 1 audit detected vulnerable transitive `js-yaml` and `ws` versions. Candidate pins patched `js-yaml` 3.15.3 under gray-matter and `ws` 8.23.4 under miniflare, retaining the existing Wrangler release. Re-run dependency audit and exact-input build/validation before release. |
+| SAG-WEB-008 | P1 deployed | Dependency security gate | PR #183 patches transitive js-yaml and ws while retaining Wrangler 4.177.0. Exact-head CI and deployed dependency audit passed with zero reported vulnerabilities. |
 
 ## Review discipline
 
@@ -54,6 +70,7 @@ explicit confirmation before sending any email or other external message.
 - https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/
 - https://github.com/andrewmustain-commits/safetyassuranceglobal-site/issues/58
 
-The free-email documentation does not establish the current account state.
+The free-email documentation alone does not establish account or delivery state;
+use the execution evidence above and the current private monitoring checkpoint.
 Sender-domain onboarding can change DNS; inspect the proposed records and
 obtain any required specific authorization before making those changes.
