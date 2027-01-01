@@ -44,6 +44,17 @@ established by exact-head CI, deployment and hosted verification separately.
 | SAG-WEB-006 | P2 deployed | Metadata | PR #183 differentiates homepage/maritime titles, clarifies government/capabilities titles and shortens 13 descriptions, with no new service, credential or performance claims. |
 | SAG-WEB-007 | P1 | Qualified inquiry measurement | Reconcile verified receipts to business, owner, source, fit, next action and commercial outcome in the existing pipeline. Persistent external event collection requires its own concrete purpose, destination, retention and privacy disposition. |
 | SAG-WEB-008 | P1 deployed | Dependency security gate | PR #183 patches transitive js-yaml and ws while retaining Wrangler 4.177.0. Exact-head CI and deployed dependency audit passed with zero reported vulnerabilities. |
+| SAG-WEB-009 | P1 prepared | Preserve buying intent | Service-page hero and closing proposal actions carry the selected service into the editable intake field. The guided scope builder and proof links remain available. Validate rendered links against the actual intake options. |
+| SAG-WEB-010 | P1 prepared | Contractor buyer routing | Add a direct contractor-assurance service/proposal path from the teaming page and decision-focused context on the existing service page. No new service, qualification, price or delivery-time claim. |
+
+The demand clue for this follow-up is Search Console's December 3–30, 2026
+query/page result: "contractor assurance" appeared once at average position 7,
+landing on /partners/. The seven visible query/page rows account for seven of
+the property's eleven impressions. This is sparse discovery evidence, not a
+reliable CTR diagnosis, traffic forecast or revenue estimate. Keep the original
+baseline and let the first settled week inform the next decision. Do not target
+offshore or tanker specializations from isolated query matches without capability
+evidence. Prioritize the existing contractor/readiness services and working intake.
 
 ## Review discipline
 

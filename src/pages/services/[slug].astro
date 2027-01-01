@@ -34,6 +34,7 @@ const serviceNeedBySlug: Record<string, string> = {
   'program-assurance': 'Program Assurance'
 };
 const startScopeHref = `/start?need=${encodeURIComponent(serviceNeedBySlug[slug] ?? service.title)}`;
+const proposalHref = `/request-proposal?serviceNeeded=${encodeURIComponent(serviceNeedBySlug[slug] ?? service.title)}`;
 ---
 
 <BaseLayout title={service.title} description={service.summary}>
@@ -42,8 +43,9 @@ const startScopeHref = `/start?need=${encodeURIComponent(serviceNeedBySlug[slug]
       <p>{service.summary}</p>
       <div class="ui-actions">
         <Button href={startScopeHref}>Start a {service.title} Scope</Button>
-        <Button href="/proof" variant="secondary">Review Evidence & Deliverables</Button>
+        <Button href={proposalHref} variant="secondary">Request a Proposal</Button>
       </div>
+      <p><a href="/proof">Review evidence and sample deliverables →</a></p>
     </HeroSection>
 
     <div class="service-context">
@@ -59,6 +61,22 @@ const startScopeHref = `/start?need=${encodeURIComponent(serviceNeedBySlug[slug]
       <SectionHeader badge="Customer Challenge" id="service-problem-title" title="Why organizations request this service." />
       <Card><p>{service.customerProblem}</p></Card>
     </Section>
+
+    {slug === 'contractor-assurance' && (
+      <Section ariaLabelledby="contractor-decisions-title">
+        <SectionHeader badge="Contractor Readiness" id="contractor-decisions-title" title="Start with the contractor decision you need to make." />
+        <div class="grid-three">
+          <Card><h3>Before mobilization</h3><p>Identify the contractor controls, management plans, field records, and performance evidence that need review before the next work stage.</p></Card>
+          <Card><h3>During execution</h3><p>Review oversight controls, recurring findings, and corrective-action follow-through against the agreed expectations.</p></Card>
+          <Card><h3>At closeout</h3><p>Check whether findings, actions, and supporting records provide the evidence needed for the next decision.</p></Card>
+        </div>
+        <Card>
+          <h3>What to include in your inquiry</h3>
+          <p>Describe the operating environment, contractor work, location, decision date, concerns, and required output. The review scope, evidence needs, availability, and commercial terms are confirmed during intake.</p>
+          <p><a href={proposalHref}>Discuss a contractor assurance requirement →</a></p>
+        </Card>
+      </Section>
+    )}
 
     <Section ariaLabelledby="service-audience-title">
       <SectionHeader badge="Who It Is For" id="service-audience-title" title="Typical service stakeholders." />
@@ -136,7 +154,7 @@ const startScopeHref = `/start?need=${encodeURIComponent(serviceNeedBySlug[slug]
     <CTASection id="service-cta-title" badge="Next Step" title="Discuss scope and readiness priorities.">
       <div class="ui-actions">
         <Button href={startScopeHref}>Start This Scope</Button>
-        <Button href="/request-proposal" variant="secondary">Request a Proposal</Button>
+        <Button href={proposalHref} variant="secondary">Request a Proposal</Button>
       </div>
     </CTASection>
   </Container>
