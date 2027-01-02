@@ -6,7 +6,7 @@ import Card from '../components/ui/Card.astro';
 import Button from '../components/ui/Button.astro';
 import SectionHeader from '../components/ui/SectionHeader.astro';
 import HeroSection from '../components/ui/HeroSection.astro';
-import { serviceDetails } from '../data/services';
+import { serviceDetails, serviceInquiryLinks } from '../data/services';
 ---
 
 <BaseLayout
@@ -42,7 +42,8 @@ import { serviceDetails } from '../data/services';
             <p><strong>Decision support:</strong> {service.expectedResult}</p>
             <div class="sheet-actions">
               <a href={`/services/${service.slug}`}>Open full service detail →</a>
-              <a href={service.cta.href}>{service.cta.label} →</a>
+              <a href={serviceInquiryLinks(service.slug).proposalHref}>Request a proposal for this service →</a>
+              {service.cta.href !== '/request-proposal' && <a href={service.cta.href}>{service.cta.label} →</a>}
             </div>
           </Card>
         ))}

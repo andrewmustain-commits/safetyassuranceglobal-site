@@ -208,3 +208,25 @@ export const serviceDetails: ServiceDetail[] = [
 ];
 
 export const serviceBySlug = Object.fromEntries(serviceDetails.map((item) => [item.slug, item])) as Record<ServiceDetail['slug'], ServiceDetail>;
+
+// One mapping keeps buyer choices consistent across service and evidence pages.
+const serviceNeedBySlug: Record<ServiceDetail['slug'], string> = {
+  'operational-readiness': 'Operational Readiness',
+  'independent-assurance': 'Independent Assurance',
+  'maritime-compliance': 'Compliance Readiness',
+  'qa-qc': 'QA/QC and Quality Oversight',
+  'contractor-assurance': 'Contractor Assurance',
+  'safety-risk-management': 'Safety and Risk Management',
+  'incident-investigation': 'Incident Investigation',
+  'embedded-hse-support': 'Embedded HSE Support',
+  'emergency-preparedness': 'Emergency Preparedness',
+  'program-assurance': 'Program Assurance'
+};
+
+export const serviceInquiryLinks = (slug: ServiceDetail['slug']) => {
+  const need = encodeURIComponent(serviceNeedBySlug[slug]);
+  return {
+    startScopeHref: `/start?need=${need}`,
+    proposalHref: `/request-proposal?serviceNeeded=${need}`
+  };
+};
