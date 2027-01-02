@@ -6,6 +6,7 @@ import Card from '../components/ui/Card.astro';
 import Button from '../components/ui/Button.astro';
 import Badge from '../components/ui/Badge.astro';
 import SectionHeader from '../components/ui/SectionHeader.astro';
+import { businessPhone } from '../data/contact';
 
 const capabilities = [
   ['OR', 'Operational Readiness & Assurance', 'Structured review of requirements, controls, readiness evidence, and execution gaps.'],
@@ -162,7 +163,7 @@ const differentiators = [
       <SectionHeader badge="Points of Contact" id="contacts-title" title="Start with the person closest to your need." />
       <div class="grid-two">
         <Card><h3>Daniel Owens</h3><p>COO / Director of Technical Operations</p><p><a href="tel:+19716103847">(971) 610-3847</a><br /><a href="mailto:danielowens@safetyassuranceglobal.com">danielowens@safetyassuranceglobal.com</a></p></Card>
-        <Card><h3>Andrew Mustain</h3><p>CEO / Owner</p><p><a href="tel:+19716128309">(971) 612-8309</a><br /><a href="mailto:andrewmustain@safetyassuranceglobal.com">andrewmustain@safetyassuranceglobal.com</a></p></Card>
+        <Card><h3>Andrew Mustain</h3><p>CEO / Owner</p><p><a href={businessPhone.href}>{businessPhone.display}</a><br /><a href="mailto:andrewmustain@safetyassuranceglobal.com">andrewmustain@safetyassuranceglobal.com</a></p></Card>
       </div>
     </Section>
 

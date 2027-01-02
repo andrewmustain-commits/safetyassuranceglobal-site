@@ -1,6 +1,6 @@
-// Already published in SAG's corporate capability statement.
+// Current business contact confirmed by the owner on January 1, 2027.
 export const businessPhone = {
-  display: '(971) 612-8309',
-  international: '+19716128309',
-  href: 'tel:+19716128309'
+  display: '(619) 433-7867',
+  international: '+16194337867',
+  href: 'tel:+16194337867'
 };
