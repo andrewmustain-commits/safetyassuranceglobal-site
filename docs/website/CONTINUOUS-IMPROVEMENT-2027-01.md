@@ -50,6 +50,7 @@ verified. No further positive-path inquiry was submitted.
 | SAG-WEB-010 | P1 deployed | Contractor buyer routing | PR #185 adds the direct contractor service/proposal path from the teaming page and decision-focused service context. No new service, qualification, price or delivery-time claim. |
 | SAG-WEB-011 | P1 implemented | Evidence review to inquiry | Service sheets and illustrative scenarios gain direct contextual proposal paths. Reuse one service mapping and validate every card against its actual capability page. Preserve guided scoping and consultation paths. |
 | SAG-WEB-012 | P2 implemented | Direct commercial buyer guidance | Explain how a buyer without an RFP can describe approver/buying context, including unknowns. Retain current qualification fields and avoid requesting sensitive records. |
+| SAG-WEB-013 | P1 implemented | Direct business-call path | Show the existing corporate phone on Contact with a native call link and matching Organization telephone data from one shared source. The number is already published in the corporate capability statement. No tracking vendor, call forwarding, recorded call or response-time promise is added. |
 
 The demand clue for this follow-up is Search Console's December 3–30, 2026
 query/page result: "contractor assurance" appeared once at average position 7,
