@@ -7,7 +7,7 @@ import Button from '../../components/ui/Button.astro';
 import SectionHeader from '../../components/ui/SectionHeader.astro';
 import HeroSection from '../../components/ui/HeroSection.astro';
 import CTASection from '../../components/ui/CTASection.astro';
-import { serviceDetails, serviceBySlug } from '../../data/services';
+import { serviceDetails, serviceBySlug, serviceInquiryLinks } from '../../data/services';
 
 export function getStaticPaths() {
   return serviceDetails.map((service) => ({ params: { slug: service.slug } }));
@@ -21,20 +21,7 @@ if (!service) {
 }
 
 const isMaritimeSpecific = slug === 'maritime-compliance';
-const serviceNeedBySlug: Record<string, string> = {
-  'operational-readiness': 'Operational Readiness',
-  'independent-assurance': 'Independent Assurance',
-  'maritime-compliance': 'Compliance Readiness',
-  'qa-qc': 'QA/QC and Quality Oversight',
-  'contractor-assurance': 'Contractor Assurance',
-  'safety-risk-management': 'Safety and Risk Management',
-  'incident-investigation': 'Incident Investigation',
-  'embedded-hse-support': 'Embedded HSE Support',
-  'emergency-preparedness': 'Emergency Preparedness',
-  'program-assurance': 'Program Assurance'
-};
-const startScopeHref = `/start?need=${encodeURIComponent(serviceNeedBySlug[slug] ?? service.title)}`;
-const proposalHref = `/request-proposal?serviceNeeded=${encodeURIComponent(serviceNeedBySlug[slug] ?? service.title)}`;
+const { startScopeHref, proposalHref } = serviceInquiryLinks(service.slug);
 ---
 
 <BaseLayout title={service.title} description={service.summary}>

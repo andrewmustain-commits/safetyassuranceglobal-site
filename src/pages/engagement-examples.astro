@@ -6,6 +6,7 @@ import Card from '../components/ui/Card.astro';
 import Button from '../components/ui/Button.astro';
 import SectionHeader from '../components/ui/SectionHeader.astro';
 import HeroSection from '../components/ui/HeroSection.astro';
+import { serviceDetails, serviceInquiryLinks } from '../data/services';
 
 const examples = [
   {
@@ -50,7 +51,14 @@ const examples = [
     outputs: ['Program assurance review', 'Cross-workstream gap view', 'Executive dashboard', 'Corrective-action roadmap', 'Closeout report'],
     path: '/services/program-assurance'
   }
-];
+].map((example) => {
+  const service = serviceDetails.find((item) => `/services/${item.slug}` === example.path);
+  const links = service ? serviceInquiryLinks(service.slug) : {
+    startScopeHref: '/start?environment=Government%20or%20Public%20Infrastructure',
+    proposalHref: '/request-proposal?projectType=Government%20or%20Public%20Infrastructure'
+  };
+  return { ...example, ...links };
+});
 ---
 
 <BaseLayout title="Illustrative Engagements" description="Explore illustrative assurance engagements, from operating problem to evidence, deliverables and decision support. These examples are not client case studies.">
@@ -74,7 +82,7 @@ const examples = [
               <div><h4>What may be examined</h4><ul>{item.focus.map((entry) => <li>{entry}</li>)}</ul></div>
               <div><h4>Typical outputs to discuss</h4><ul>{item.outputs.map((entry) => <li>{entry}</li>)}</ul></div>
             </div>
-            <div class="engagement-actions"><a href={item.path}>Review related capability →</a><a href="/start">Build a similar scope →</a></div>
+            <div class="engagement-actions"><a href={item.path}>Review related capability →</a><a href={item.startScopeHref}>Build a similar scope →</a><a href={item.proposalHref}>Discuss a similar requirement →</a></div>
           </article>
         ))}
       </div>

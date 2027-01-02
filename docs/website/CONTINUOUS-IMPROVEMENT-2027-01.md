@@ -30,9 +30,11 @@ headers remain uninspected; do not infer their individual SPF/DKIM results.
 Message-body previews are disabled; no new funnel collector was introduced.
 
 The live tests also found stale character counts after a successful form reset.
-The follow-up candidate refreshes all limited-field counts after acceptance and
-adds isolated success-path coverage for both forms. Its release state must be
-established by exact-head CI, deployment and hosted verification separately.
+PR #184 refreshes all limited-field counts after acceptance and adds isolated
+success-path coverage for both forms. It is merged and deployed; all five PR
+checks and all three production workflows passed. PR #185 is also merged and
+deployed after exact-head checks, with live contractor service-selection prefill
+verified. No further positive-path inquiry was submitted.
 
 | ID | Priority | Work | Evidence and next action |
 | --- | --- | --- | --- |
@@ -44,8 +46,10 @@ established by exact-head CI, deployment and hosted verification separately.
 | SAG-WEB-006 | P2 deployed | Metadata | PR #183 differentiates homepage/maritime titles, clarifies government/capabilities titles and shortens 13 descriptions, with no new service, credential or performance claims. |
 | SAG-WEB-007 | P1 | Qualified inquiry measurement | Reconcile verified receipts to business, owner, source, fit, next action and commercial outcome in the existing pipeline. Persistent external event collection requires its own concrete purpose, destination, retention and privacy disposition. |
 | SAG-WEB-008 | P1 deployed | Dependency security gate | PR #183 patches transitive js-yaml and ws while retaining Wrangler 4.177.0. Exact-head CI and deployed dependency audit passed with zero reported vulnerabilities. |
-| SAG-WEB-009 | P1 prepared | Preserve buying intent | Service-page hero and closing proposal actions carry the selected service into the editable intake field. The guided scope builder and proof links remain available. Validate rendered links against the actual intake options. |
-| SAG-WEB-010 | P1 prepared | Contractor buyer routing | Add a direct contractor-assurance service/proposal path from the teaming page and decision-focused context on the existing service page. No new service, qualification, price or delivery-time claim. |
+| SAG-WEB-009 | P1 deployed | Preserve buying intent | PR #185 carries service-page hero and closing actions into editable proposal intake. All ten rendered service routes passed validation; live contractor selection verified. |
+| SAG-WEB-010 | P1 deployed | Contractor buyer routing | PR #185 adds the direct contractor service/proposal path from the teaming page and decision-focused service context. No new service, qualification, price or delivery-time claim. |
+| SAG-WEB-011 | P1 implemented | Evidence review to inquiry | Service sheets and illustrative scenarios gain direct contextual proposal paths. Reuse one service mapping and validate every card against its actual capability page. Preserve guided scoping and consultation paths. |
+| SAG-WEB-012 | P2 implemented | Direct commercial buyer guidance | Explain how a buyer without an RFP can describe approver/buying context, including unknowns. Retain current qualification fields and avoid requesting sensitive records. |
 
 The demand clue for this follow-up is Search Console's December 3–30, 2026
 query/page result: "contractor assurance" appeared once at average position 7,
@@ -55,6 +59,14 @@ reliable CTR diagnosis, traffic forecast or revenue estimate. Keep the original
 baseline and let the first settled week inform the next decision. Do not target
 offshore or tanker specializations from isolated query matches without capability
 evidence. Prioritize the existing contractor/readiness services and working intake.
+
+Additional January 1 URL Inspection: /service-sheets/ and /partners/ report
+Submitted and indexed, with Google/user canonicals aligned and crawling allowed.
+The exact /services/contractor-assurance/ URL is still unknown to Google, with no
+crawl time. This is a three-URL observation, not a sitewide indexing rate. Useful
+internal links from indexed buyer pages are the next free discovery step; they
+do not guarantee crawling, indexing, inquiries or revenue. Sitemap submission is
+already complete and is not repeated.
 
 ## Review discipline
 

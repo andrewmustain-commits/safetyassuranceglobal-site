@@ -27,6 +27,7 @@ const requiredRoutes = [
   '/readiness-check',
   '/partners',
   '/engagement-examples',
+  '/service-sheets',
   '/leadership',
   '/government',
   '/request-proposal'
@@ -65,6 +66,7 @@ requireLink('/partners', '/request-proposal?serviceNeeded=Contractor%20Assurance
 // service selection cannot silently disappear or become an unsupported value.
 const serviceSelect = pages['/request-proposal'].match(/<select\b[^>]*name="serviceNeeded"[^>]*>([\s\S]*?)<\/select>/i)?.[1] ?? '';
 const serviceChoices = new Set([...serviceSelect.matchAll(/<option\b[^>]*value="([^"]*)"/gi)].map((match) => match[1]).filter(Boolean));
+const serviceProposalByRoute = new Map();
 for (const entry of fs.readdirSync(path.join(dist, 'services'), { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
   const route = `/services/${entry.name}`;
@@ -75,7 +77,36 @@ for (const entry of fs.readdirSync(path.join(dist, 'services'), { withFileTypes:
     const selected = new URL(href, 'https://safetyassuranceglobal.com').searchParams.get('serviceNeeded');
     if (!serviceChoices.has(selected)) failures.push(`${route}: proposal action carries an unsupported service choice: ${selected}`);
   }
+  if (links[0]) serviceProposalByRoute.set(route, links[0]);
   requireLink(route, '/proof');
+}
+
+// A buyer reading a specific sheet or scenario must reach that same service's
+// intake, rather than a valid but unrelated dropdown choice or a generic link.
+for (const [route, cardClass, expectedCount] of [
+  ['/service-sheets', 'sheet-card', serviceProposalByRoute.size],
+  ['/engagement-examples', 'engagement-example', 6]
+]) {
+  const cards = [...pages[route].matchAll(new RegExp(`<article\\b[^>]*class="[^"]*\\b${cardClass}\\b[^"]*"[^>]*>([\\s\\S]*?)<\\/article>`, 'g'))];
+  if (cards.length !== expectedCount) failures.push(`${route}: expected ${expectedCount} buyer cards, found ${cards.length}`);
+  for (const [, card] of cards) {
+    const hrefs = [...card.matchAll(/href="([^"]+)"/g)].map((match) => match[1].replace(/&amp;/g, '&'));
+    const serviceRoute = hrefs.find((href) => serviceProposalByRoute.has(href));
+    if (serviceRoute) {
+      const expected = serviceProposalByRoute.get(serviceRoute);
+      if (!hrefs.includes(expected)) failures.push(`${route}: ${serviceRoute} loses its service at proposal intake`);
+      if (route === '/engagement-examples') {
+        const need = new URL(expected, 'https://safetyassuranceglobal.com').searchParams.get('serviceNeeded');
+        const scope = `/start?need=${encodeURIComponent(need)}`;
+        if (!hrefs.includes(scope)) failures.push(`${route}: ${serviceRoute} loses its service at guided scoping`);
+      }
+    } else if (route === '/engagement-examples' && hrefs.includes('/government')) {
+      for (const href of [
+        '/start?environment=Government%20or%20Public%20Infrastructure',
+        '/request-proposal?projectType=Government%20or%20Public%20Infrastructure'
+      ]) if (!hrefs.includes(href)) failures.push(`${route}: government example loses its operating context`);
+    } else failures.push(`${route}: buyer card has no recognized capability route`);
+  }
 }
 
 const start = pages['/start'];
